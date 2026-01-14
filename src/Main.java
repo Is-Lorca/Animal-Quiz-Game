@@ -1,7 +1,8 @@
+import java.io.IOException;
 import java.util.Scanner;
 public class Main {
     static Scanner scanner = new Scanner(System.in);
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException, IOException {
         //variables
         String[][] quiz;
         String guess;
@@ -17,9 +18,9 @@ public class Main {
             for(int i = 0; i < quiz[0].length; i++){
                 //question 
                 System.out.println(quiz[0][i]);
-                //option
+                //options
                 System.out.println(quiz[1][i]);
-                //get user's guess
+                //get user guess
                 System.out.print("Enter the answer: ");
                 guess = scanner.nextLine().trim().toLowerCase();
                 //check guess
@@ -33,14 +34,13 @@ public class Main {
                 }
                 System.out.println();
             }
-
+            clearScreen();
             //win or (lose + score) 
             if (points == 8){
                 //win
                 System.out.println("You won!\nCongratulations!");
                 System.out.println("Do you want to play again? (Y/N)");
                 play = scanner.nextLine().toUpperCase().contains("Y");
-                System.out.println();
             }
             else{
                 //lose
@@ -48,12 +48,25 @@ public class Main {
                 System.out.printf("Your score was %d\n", points);
                 System.out.println("You can get a better score, want to play again? (Y/N)");
                 play = scanner.nextLine().toUpperCase().contains("Y");
-                System.out.println();
             }
+            clearScreen();
         }while(play);
             
     
         scanner.close();
+    }
+    static void clearScreen() throws InterruptedException, IOException{
+        //variables
+        //get the OS
+        String os = System.getProperty("os.name").toLowerCase();
+        if (os.contains("win")){
+            //for Windows:
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        }
+        else{
+            //for Linux or macOS
+            new ProcessBuilder("sh", "-c","clear").inheritIO().start().waitFor();
+        }
     }
     static String[][] questionAnswer(){
         //setting questions
